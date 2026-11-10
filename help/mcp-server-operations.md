@@ -21,9 +21,9 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 1cdb28422994b772a0fa430e213facaf26817952
+source-git-commit: 3e6e6ecbd10bb38c347bae82bc5acba7cda40f79
 workflow-type: tm+mt
-source-wordcount: '260'
+source-wordcount: '257'
 ht-degree: 0%
 ---
 
@@ -52,10 +52,10 @@ ht-degree: 0%
 * プッシュ通知ツール
 * アプリ内メッセージとアプリ内プログラムツール
 * `schedule_smart_campaign`を使用したスマートキャンペーンのスケジュール設定
-* ユーザー管理ツールとバルクサービスツール
+* ユーザー管理ツール
 
 `schedule_campaign`操作は、クライアントと資格情報の接続でサポートされています。
 
 利用できる操作は、API ユーザーの権限、[!DNL Marketo] インスタンスで有効になっている機能、およびMCP クライアントの制限によって異なります。 データを変更または削除する操作の中には、確認と追加アクセスが必要なものもあります。 カテゴリのサポートは、すべてのREST エンドポイントへのアクセスを意味するものではありません。
 
-接続手順とプロンプトの例については、[MCP サーバー](mcp-server.md#available-operations) ページを参照してください。 [!DNL Marketo] AIおよび[!DNL Marketo Engage] MCP サーバーでのデータの処理方法について詳しくは、[&#x200B; データ情報](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/marketo-ai/data-information) ページを参照してください。
+接続手順とプロンプトの例については、[MCP サーバー](mcp-server.md#available-operations) ページを参照してください。 [!DNL Marketo] AIおよび[!DNL Marketo Engage] MCP サーバーでのデータの処理方法について詳しくは、[ データ情報](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information) ページを参照してください。
