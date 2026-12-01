@@ -56,7 +56,7 @@ Marketo AIとMarketo Engage MCP サーバーでのデータの処理方法につ
 
 ## ユースケース
 
-役割のプロンプトを見つけるには、[ ペルソナ別のプロンプト例](mcp-server-operations.md#prompt-examples)を参照してください。
+役割のプロンプトを見つけるには、[&#x200B; ペルソナ別のプロンプト例](mcp-server-operations.md#prompt-examples)を参照してください。
 
 サーバーは[!DNL Marketo]個のデータと操作へのアクセスを提供します。 AI アシスタントは、返されたデータを使用して結果を分析したり、ワークフローを調整したりします。 以下に例を示します。
 
@@ -162,7 +162,7 @@ Claude Desktopに接続するには、[marketo-mcp-bridge.zip](assets/marketo-mc
 
 1. Claude Desktopを再起動します。
 
-Claude DesktopでNode.jsが見つからない場合は、`command`の`node`をNode.js実行可能ファイルへの絶対パスに置き換えます。 詳しくは、[ ローカル MCP サーバーへの接続](https://modelcontextprotocol.io/docs/develop/connect-local-servers){target="_blank"}を参照してください。
+Claude DesktopでNode.jsが見つからない場合は、`command`の`node`をNode.js実行可能ファイルへの絶対パスに置き換えます。 詳しくは、[&#x200B; ローカル MCP サーバーへの接続](https://modelcontextprotocol.io/docs/develop/connect-local-servers){target="_blank"}を参照してください。
 
 >[!TAB  カーソル ]
 
@@ -185,7 +185,7 @@ Claude DesktopでNode.jsが見つからない場合は、`command`の`node`をNo
 }
 ```
 
-クライアントのMCP設定でサーバーがオンになっていることを確認します。 詳しくは、[ カーソル MCP設定](https://cursor.com/docs/context/mcp){target="_blank"}を参照してください。
+クライアントのMCP設定でサーバーがオンになっていることを確認します。 詳しくは、[&#x200B; カーソル MCP設定](https://cursor.com/docs/context/mcp){target="_blank"}を参照してください。
 
 >[!TAB Claude Code CLI]
 
@@ -378,7 +378,7 @@ Adobeは[!DNL Marketo] MCP サーバーをホストし、パブリック URLで�
 | `X-Marketo-Client-Secret` | クライアント秘密鍵 |
 | `X-Marketo-Munchkin-Id` | Munchkin アカウント ID |
 
-ツールがJSON設定を受け入れる場合は、[ カーソル ](#cursor)または[VS コード ](#vscode)の例から始め、ツールのスキーマに合わせてキーと環境変数の構文を調整します。
+ツールがJSON設定を受け入れる場合は、[&#x200B; カーソル &#x200B;](#cursor)または[VS コード &#x200B;](#vscode)の例から始め、ツールのスキーマに合わせてキーと環境変数の構文を調整します。
 
 >[!ENDTABS]
 
@@ -388,7 +388,7 @@ Adobeは[!DNL Marketo] MCP サーバーをホストし、パブリック URLで�
 
 固定のコマンドリストに頼るのではなく、接続されたアシスタントを使用して、現在のツールを検出します。 検出プロンプトとクライアント資格情報の制限については、[利用可能な操作を見つける](mcp-server-operations.md#supported-operations)を参照してください。
 
-プログラム、キャンペーン、オーディエンス、フォーム、レポートを対象とするタスク指向の例については、[ プロンプトの例](mcp-server-operations.md#prompt-examples)を参照してください。
+プログラム、キャンペーン、オーディエンス、フォーム、レポートを対象とするタスク指向の例については、[&#x200B; プロンプトの例](mcp-server-operations.md#prompt-examples)を参照してください。
 
 ## トラブルシューティング
 
