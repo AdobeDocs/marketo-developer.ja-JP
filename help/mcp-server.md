@@ -1,6 +1,6 @@
 ---
 title: Marketo Engage MCP サーバー
-description: Marketo Engage MCP サーバーを使用して、AI アシスタントをMarketoに接続する方法を説明します。 Marketoの資格情報を使用して、Claude Desktop、Cursor、Claude Code、またはVS Codeを設定します。
+description: AI アシスタントをMarketo Engage MCP サーバーに接続し、クライアント資格情報を設定する方法を説明します。
 exl-id: ab446e56-6250-4af5-b03e-162991d09a5c
 autotag-review: '2026-06-02T13:31:15.329Z'
 TQID: 'https://experienceleague.adobe.com/PJJm7yv8HmbwMB2fsnfDCXs8zprDJK5Q5z2uiiCJRZI'
@@ -34,19 +34,19 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 1cdb28422994b772a0fa430e213facaf26817952
+source-git-commit: bb542198749449d8e6b3281e76c8624ad488141c
 workflow-type: tm+mt
-source-wordcount: '2620'
+source-wordcount: '2542'
 ht-degree: 3%
 ---
 
 # [!DNL Marketo Engage] MCP サーバー
 
-モデルコンテキストプロトコル（MCP）は、AI ツールを外部サービスに接続するオープンスタンダードです。 [!DNL Marketo] MCP サーバーは、AI アシスタントを[!DNL Marketo]に接続します。 アセット管理、リードデータ、キャンペーンの自動化など、あらゆる業務をサポートします。 例外と可用性の要件については、[&#x200B; サポートされているMCP操作](mcp-server-operations.md)を参照してください。
+モデルコンテキストプロトコル（MCP）は、AI ツールを外部サービスに接続するオープンスタンダードです。 [!DNL Marketo Engage] MCP サーバーは、AI アシスタントを[!DNL Marketo]に接続します。 このページを使用して、接続を設定および検証します。 ツールの検出、可用性の要件、マーケティングプロンプトの例については、[MCP操作とプロンプトの例](mcp-server-operations.md)を参照してください。
 
 AI ツールがMCP サーバーを呼び出すと、サーバーはそのリクエストの資格情報を使用して、対応するREST API呼び出しを実行します。 サーバーサイドソフトウェアをインストール、デプロイ、または実行する必要はありません。
 
-Marketo AIとMarketo Engage MCP サーバーでのデータの処理方法について詳しくは、[Data Information](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/marketo-ai/data-information) ページを参照してください。
+Marketo AIとMarketo Engage MCP サーバーでのデータの処理方法について詳しくは、[Data Information](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information) ページを参照してください。
 
 >[!IMPORTANT]
 >
@@ -54,17 +54,22 @@ Marketo AIとMarketo Engage MCP サーバーでのデータの処理方法につ
 >MCP クライアントまたはサーバーをAdobe製品に接続することは、お客様が選択した設定であり、お客様はMCP統合のセキュリティと適合性を評価する責任があります。 アドビは、設定ミス、MCP の誤用、サードパーティ実装の脆弱性、または MCP 対応ワークフローを通じて実行された意図しないアクションから発生する問題について、一切の責任を負いません。
 >リスクを軽減するために、Adobeでは、本番稼働前にサンドボックス環境で統合をテストし、MCPで開始されるすべてのアクションと応答を慎重にレビューおよび検証してから、確認または依存することを推奨しています。
 
-## MCPの基本
+## ユースケース
 
->MCPは、AI アプリケーションのUSB-C ポートのようなものだと考えてください。 USB-Cは、デバイスをさまざまな周辺機器やアクセサリーに接続するための標準化された方法を提供し、MCPは、AI モデルをデータソースやツールに接続するための標準化された方法を提供します。 — [&#x200B; モデル コンテキスト プロトコル &#x200B;](https://modelcontextprotocol.io/docs/getting-started/intro){target="_blank"}
+役割のプロンプトを見つけるには、[ ペルソナ別のプロンプト例](mcp-server-operations.md#prompt-examples)を参照してください。
 
-MCPでは、AI ツールを複数の外部サービスに同時に接続することができます。 例えば、AI アシスタントは次のことが可能です。
+サーバーは[!DNL Marketo]個のデータと操作へのアクセスを提供します。 AI アシスタントは、返されたデータを使用して結果を分析したり、ワークフローを調整したりします。 以下に例を示します。
 
-* ワードプロセッサーに接続して、AIを活用したドキュメント生成を実現
-* Blenderなどのアニメーションツールに接続して、ビルドのビジュアライゼーションを行います
-* Adobe After Effectsに接続してビデオを編集
+| 役割 | ゴール | ワークフローの例 |
+| ---- | ---- | ---------------- |
+| マーケティングユーザー | インスタンスの理解 | プログラム、フォルダー、チャネル、リードが記録したアクティビティを調査します。 |
+| マーケティングユーザー | パフォーマンスを分析 | 定義されたレポートウィンドウでメールエンゲージメントを比較し、ダウンロード可能なレポートを準備します。 |
+| マーケティングユーザー | マーケティングアセットの準備 | プログラムの作成、オーディエンスの作成、レビュー用の登録フォームの準備などをおこないます。 |
+| 管理者 | 共有アセットの管理 | 複数のキャンペーンで使用されているプログラムタグ、地域プログラムのコピー、スマートリストを変更する前に確認しましょう。 |
+| 開発者 | キャンペーン設定の更新 | スマートリストのルールやキャンペーンフローの設定を確認し、承認済みの変更を適用できます。 |
+| 管理者または開発者 | システムをまたいでデータを統合 | マーケティング活動とCRM結果を比較するか、承認済みの[!DNL Slack]宛先のリード概要を準備します。 |
 
-あらゆるアプリケーションがMCPを実装し、データとアクションをAI ツールに公開できます。
+CRMへのアクセス、[!DNL Slack] メッセージ、ファイルの生成には、AI アシスタントの個別のツールと権限が必要です。 [!DNL Marketo] MCP サーバーが提供する機能ではありません。 ワークフローを開始する前に、利用可能なツールを確認し、変更とデータ共有の宛先を承認する前に確認します。
 
 ## [!DNL Marketo Engage] MCPの機能と機能なし
 
@@ -86,12 +91,14 @@ MCPの範囲を把握することで、AI ツールを導入する前に期待�
 * リクエスト間で、資格情報、リクエストデータ、またはセッション状態を保存または保持する
 * サーバーサイドソフトウェアのインストール、デプロイ、管理が必要
 
-MCPは、APIの使用状況に応じて、機密性の高いフィールドを含むデータを送信できますが、B2B データは顧客ビジネスデータを含み、PII データは含まれません。
+MCPのリクエストおよび対応には、リードレベルのデータや個人情報を含めることができます。 データの書き出しや他のサービスとの共有をおこなう前に、タスクに必要なフィールドのみをリクエストし、組織のポリシーに従ってください。
 
 ## 前提条件
 
 * REST API アクセスが有効になっている[!DNL Marketo] インスタンス
+* Munchkin アカウント IDに対するMCP アクセスの有効化
 * [!DNL Marketo] LaunchPointでAPI資格情報を作成するための管理者アクセス
+* ストリーミング可能なHTTPおよびカスタムリクエストヘッダー、または以下に説明するClaude デスクトップブリッジをサポートするMCP対応AI クライアント
 * MCP サーバーURLへのネットワーク アクセス：`https://marketo-mcp.adobe.io/mcp`
 
 ## Marketo資格情報の取得
@@ -155,7 +162,7 @@ Claude Desktopに接続するには、[marketo-mcp-bridge.zip](assets/marketo-mc
 
 1. Claude Desktopを再起動します。
 
-Claude DesktopでNode.jsが見つからない場合は、`command`の`node`をNode.js実行可能ファイルへの絶対パスに置き換えます。 詳しくは、[&#x200B; ローカル MCP サーバーへの接続](https://modelcontextprotocol.io/docs/develop/connect-local-servers){target="_blank"}を参照してください。
+Claude DesktopでNode.jsが見つからない場合は、`command`の`node`をNode.js実行可能ファイルへの絶対パスに置き換えます。 詳しくは、[ ローカル MCP サーバーへの接続](https://modelcontextprotocol.io/docs/develop/connect-local-servers){target="_blank"}を参照してください。
 
 >[!TAB  カーソル ]
 
@@ -178,7 +185,7 @@ Claude DesktopでNode.jsが見つからない場合は、`command`の`node`をNo
 }
 ```
 
-カーソルで&#x200B;**[!UICONTROL カスタマイズ]**&#x200B;を開き、サーバーがオンになっていることを確認します。 詳しくは、[&#x200B; カーソル MCP設定](https://cursor.com/docs/context/mcp){target="_blank"}を参照してください。
+クライアントのMCP設定でサーバーがオンになっていることを確認します。 詳しくは、[ カーソル MCP設定](https://cursor.com/docs/context/mcp){target="_blank"}を参照してください。
 
 >[!TAB Claude Code CLI]
 
@@ -195,6 +202,8 @@ claude mcp add --transport http marketo \
 ```
 
 このコマンドは、現在のプロジェクトのサーバーとユーザーアカウントを追加します。 プロジェクト全体で使用できるようにするには、`--scope user`を追加します。 Claude Codeで、`/mcp`を実行して接続を確認します。 詳しくは、[Claude Code MCP configuration](https://code.claude.com/docs/en/mcp){target="_blank"}を参照してください。
+
+コマンドは、指定されたヘッダー値をクライアント設定に格納します。
 
 >[!TAB OpenAI Codex]
 
@@ -246,6 +255,8 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
   -H "X-Marketo-Munchkin-Id: $MARKETO_MUNCHKIN_ID"
 ```
 
+保存されたヘッダーの値は、環境変数参照ではなく資格情報です。 設定ファイルを保護し、バージョン管理にコミットしないでください。
+
 セッションを再起動し、`/mcp`を実行して接続を確認します。 詳しくは、[Gemini CLI MCP設定](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}を参照してください。
 
 >[!TAB VS Code with GitHub Copilot]
@@ -260,6 +271,7 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
     "marketo": {
       "type": "http",
       "url": "https://marketo-mcp.adobe.io/mcp",
+      "tools": ["*"],
       "headers": {
         "X-Marketo-Client-Id": "${MARKETO_CLIENT_ID}",
         "X-Marketo-Client-Secret": "${MARKETO_CLIENT_SECRET}",
@@ -272,15 +284,15 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
 
 VS Codeを実行する環境またはサーバーに接続するリモートホストで3つの環境変数を設定します。 新しいCopilot セッションを開始し、サーバーの信頼プロンプトを確認します。
 
-代わりにガイド付き設定を使用するには、**[!UICONTROL MCP: Add Server]**&#x200B;を実行し、**[!UICONTROL HTTP （HTTPまたはServer-Sent Events）]**&#x200B;を選択し、サーバーURLを入力して、**[!UICONTROL Global]** > **[!UICONTROL Copilot Global]**&#x200B;を選択します。 次に、保存した設定にヘッダーを追加します。
+代わりにガイド付き設定を使用するには、チャットセッションでコパイロットのハーネスを選択し、**[!UICONTROL Chat: Open Customizations]**&#x200B;を実行して、**[!UICONTROL MCP Servers]** > **[!UICONTROL Add Server]**&#x200B;を選択します。 サーバーのURLを入力し、**[!UICONTROL グローバル]**/**[!UICONTROL コパイロット グローバル]**&#x200B;を選択します。 次に、保存した設定にヘッダーを追加します。
 
-古いバージョンでは、**[!UICONTROL MCP: Open User Configuration]**&#x200B;または`.vscode/mcp.json`もサポートされています。 これらのファイルでは、環境変数に`mcpServers`および`${env:MARKETO_CLIENT_ID}`構文ではなく`servers`を使用します。 2つの形式を混在させないでください。 詳細については、[VS Code MCP設定](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}を参照してください。
+ネイティブ コパイロット設定では、`mcpServers`および`${MARKETO_CLIENT_ID}`参照が使用されます。 `.vscode/mcp.json`などのエディター管理ファイルでは、個別の`servers`形式と`${env:MARKETO_CLIENT_ID}`参照を使用します。 Copilot ハーネスは、これらのファイルを直接読み取りません。適格な定義のみを転送できます。 2つの形式を混在させないでください。 詳細については、[VS Code MCP設定](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}を参照してください。
 
 >[!TAB  コパイロット スタジオ ]
 
 ### Copilot Studio
 
-MCP ツールを追加する前に、エージェントの生成オーケストレーションをオンにします。 カスタムコネクタを使用して、必要な3つの[!DNL Marketo] ヘッダーをすべて定義します。
+MCP ツールを追加する前に、エージェントの生成オーケストレーションをオンにします。 カスタムコネクタを使用して、必要な3つの[!DNL Marketo] ヘッダーをすべて定義します。 MCP オンボーディングウィザードの単一のAPI キーヘッダーは、3つの値をすべて提供するわけではありません。
 
 エージェントの&#x200B;**[!UICONTROL ツール]** ページで、**[!UICONTROL ツールの追加]** > **[!UICONTROL 新しいツール]** > **[!UICONTROL カスタムコネクタ]**&#x200B;を選択します。 Power Appsで、カスタムコネクタを作成し、**[!UICONTROL Swagger エディター]**&#x200B;を使用して次の定義を入力します。
 
@@ -366,84 +378,17 @@ Adobeは[!DNL Marketo] MCP サーバーをホストし、パブリック URLで�
 | `X-Marketo-Client-Secret` | クライアント秘密鍵 |
 | `X-Marketo-Munchkin-Id` | Munchkin アカウント ID |
 
-ツールがJSON設定を受け入れる場合は、[&#x200B; カーソル &#x200B;](#cursor)または[VS コード &#x200B;](#vscode)の例から始め、ツールのスキーマに合わせてキーと環境変数の構文を調整します。
+ツールがJSON設定を受け入れる場合は、[ カーソル ](#cursor)または[VS コード ](#vscode)の例から始め、ツールのスキーマに合わせてキーと環境変数の構文を調整します。
 
 >[!ENDTABS]
 
 接続後、AI アシスタントに[!DNL Marketo] MCP サーバーを使用して、データを変更することなく利用可能なチャネルを一覧表示するように依頼します。 ツール呼び出しとその応答を調べて、リクエストが意図したサーバーを使用し、接続または認証エラーなしでデータを返すことを確認します。
 
-## 使用可能な操作
+## 使用可能な操作 {#available-operations}
 
-接続が完了したら、AI アシスタントに次のカテゴリにわたる操作を実行するように依頼できます。 例外と可用性の要件については、[&#x200B; サポートされているMCP操作](mcp-server-operations.md)を参照してください。
+固定のコマンドリストに頼るのではなく、接続されたアシスタントを使用して、現在のツールを検出します。 検出プロンプトとクライアント資格情報の制限については、[利用可能な操作を見つける](mcp-server-operations.md#supported-operations)を参照してください。
 
-### フォーム
-
-フォームの参照、作成、複製、承認ができます。 フィールドの追加または削除、フィールドの表示ルールの設定、フォームの埋め込み先の特定を行います。
-
-プロンプトの例：
-
-* 「承認済みのすべてのフォームを表示」
-* 「問い合わせフォームをQ2 キャンペーンフォルダーに複製」
-* 「デモリクエストフォームに会社フィールドを追加」
-
-### スマートキャンペーン
-
-スマートキャンペーンの作成、スマートリストフィルターの設定、フローステップの追加、キャンペーンのアクティブ化または非アクティブ化を行うことができます。
-
-プロンプトの例：
-
-* 「現在アクティブなスマートキャンペーンはどれですか？」
-* 「操作フォルダーのリードスコアリングアップデートと呼ばれる新しいスマートキャンペーンの作成」
-* 「ウェルカムメールキャンペーンのフローステップを表示する」
-
-### リードとリスト
-
-メールアドレスでリードを検索し、リードレコードを作成し、静的リストのメンバーシップを管理します。
-
-プロンプトの例：
-
-* 「電子メールでリードを探すjane@example.com」
-* 「第2四半期MQL リストにリード ID12345を追加」
-* 「サマーイベント参加者」という新しい静的リストの作成
-
-### プログラム
-
-プログラムの作成、複製、タグ付けをおこなえます。 タイプ、チャネル、日付範囲ごとにプログラムを参照できます。
-
-プロンプトの例：
-
-* 「Q4 ウェビナープログラムを2026年イベントフォルダーに複製」
-* 「Campaigns フォルダーのサマーセールという新しいメールプログラムを作成する」
-* 「ウェビナーとしてタグ付けされたすべてのプログラムを表示する」
-
-### メールとスニペット
-
-メールの閲覧、テンプレートからのメール作成、コンテンツセクションの更新、再利用可能なスニペットの管理などをおこなえます。
-
-プロンプトの例：
-
-* 「すべての下書きメールを表示」
-* 「ウェルカムメールのヘッダーセクションの更新」
-* 「どのようなアセットがホリデープロモーションスニペットを使用しますか？」
-
-### インスタンス構造
-
-[!DNL Marketo]の設定を理解するには、フォルダー、チャネル、タグタイプ、アクティビティタイプを参照します。
-
-プロンプトの例：
-
-* 「Marketoのすべてのフォルダーを一覧表示」
-* 「使用可能なすべてのチャネルを表示」
-* 「設定されているタグタイプは何ですか？」
-
-### 一括操作
-
-リードデータを一括エクスポートし、ジョブステータスのインポートまたはエクスポートをチェックします。
-
-プロンプトの例：
-
-* 「過去30日間に作成されたリードの一括書き出しを作成」
-* 「書き出しジョブ xxのステータスを確認」
+プログラム、キャンペーン、オーディエンス、フォーム、レポートを対象とするタスク指向の例については、[ プロンプトの例](mcp-server-operations.md#prompt-examples)を参照してください。
 
 ## トラブルシューティング
 
@@ -462,11 +407,11 @@ Adobeは[!DNL Marketo] MCP サーバーをホストし、パブリック URLで�
 >
 >作業に必要な権限のみを持つ[!DNL Marketo]の専用API ユーザーを使用してください。 API アクセスに管理者資格情報を再利用しないでください。
 
-* **リクエストごとの資格情報。** クライアント ID、クライアントシークレット、Munchkin ID、およびREST API エンドポイントは、各リクエストでHTTP ヘッダーで送信されます。 サーバーはそれらを保存またはキャッシュしません。
+* **リクエストごとの資格情報。** クライアント ID、クライアントシークレット、Munchkin IDは、リクエストごとにHTTP ヘッダーで送信されます。 サーバーは顧客の資格情報を保持しません。
 * **マルチテナント分離。** 各リクエストは、独自の資格情報セットを使用します。 このデータは、他のユーザーのセッションと相互作用しません。
 * **Munchkin IDが許可リストに加えるしました。** サーバーは、承認済みの[!DNL Marketo] インスタンスに対するリクエストのみを受け付けます。 権限のないMunchkin IDを使用したリクエストは、403 エラーで拒否されます。
 * **API レート制限。** MCP サーバーは、[!DNL Marketo] インスタンスのAPI レート制限を継承します。 専用のAPI ユーザーを使用して、クォータ消費を追跡、管理します。
-* **資格情報をバージョン管理から除外します。** AI ツールでサポートされている場合は、環境変数の補間（`${MARKETO_CLIENT_SECRET}`）を使用します。そのため、資格情報はリポジトリーファイルのプレーンテキストに保存されません。
+* **資格情報をバージョン管理から除外します。** クライアントでサポートされているシークレット処理または環境変数の構文を使用します。 構文はクライアントによって異なり、setup コマンドのシェル拡張では、リテラル資格情報を設定ファイルに保存できます。 個人設定ファイルとリポジトリファイルを保護します。
 
 ## ガバナンスとデータ保持
 
