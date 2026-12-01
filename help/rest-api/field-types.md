@@ -27,24 +27,24 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
+source-git-commit: bff6d0849a64e77586d23687e70b085d829d2557
 workflow-type: tm+mt
-source-wordcount: '473'
-ht-degree: 59%
+source-wordcount: '463'
+ht-degree: 60%
 ---
 # フィールドのタイプ
 
-次の表に、Marketoで使用可能なフィールドタイプを示します。 詳しくは、[&#x200B; カスタムフィールドタイプ用語集](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary)および[&#x200B; フィールドタイプ別のMarketo フィールドの制限](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613)を参照してください。
+次の表に、Marketoで使用可能なフィールドタイプを示します。 詳しくは、[ カスタムフィールドタイプ用語集](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary)および[ フィールドタイプ別のMarketo フィールドの制限](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613)を参照してください。
 
 | フィールドのタイプ | 説明 | 例 |
 | --- | --- | --- |
-| 日時 | 日付と時刻の入力に使用します。 [W3C 形式](https://www.w3.org/TR/NOTE-datetime)（ISO 8601）に従います。 ベストプラクティスは、タイムゾーンオフセットを含めることです。 完了日と時間と分：YYYY-MM-DDThh:mm:ssTZD （TZDが「+hh:mm」または「 – hh:mm」の場合）注意：一部のAsset APIでは、`updatedAt`および`createdAt`の場合、「Z+0000」がTZDとして返されます。 | 2010-05-07T15:41:32-05:00 |
-| メール | メールアドレスを受け入れる文字列フィールド | <example@example.com> |
+| 日時 | 日付と時刻の入力に使用します。 [W3C 形式](https://www.w3.org/TR/NOTE-datetime)（ISO 8601）に従います。 ベストプラクティスは、タイムゾーンオフセットを含めることです。 完了日+時間と分：`YYYY-MM-DDThh:mm:ssTZD` （TZDが`+hh:mm`または`-hh:mm`の場合） メモ：一部のアセット APIでは、`updatedAt`と`createdAt`の場合、「Z+0000」がTZDとして返されます。 | 2010-05-07T15:41:32-05:00 |
+| メール | メールアドレスを受け入れる文字列フィールド | `<example@example.com>` |
 | 浮動 | 実数を含め小数点以下の桁を使用できる数値フィールド。 | 10.4 |
 | 整数 | 整数 | 10 |
 | 数式 | リードレコードに存在する他のフィールドのデータを操作することによって値が生成されるフィールド。 これらは書き出されず、スマートキャンペーンでは使用できません。 | この[記事](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field)を参照してください |
 | パーセント | 整数で表されるパーセント | 30 |
-| URL | URL のプロトコルを含む、入力を URL に制限するテキストフィールド。 | <http://example.com/> |
+| URL | URL のプロトコルを含む、入力を URL に制限するテキストフィールド。 | `<http://example.com/>` |
 | 電話 | 電話番号 | 111-111-1111 |
 | テキストエリア | 長いテキスト。 | 最大 30,000 バイトをサポートします。 標準 ASCII 文字は、1 文字あたり 1 バイトを使用します（最大 30,000 文字まで可能）。 Unicode 文字は、1 文字あたり最大 4 バイトを使用できます（使用可能な文字数は 30,000 文字未満に制限されます）。 |
 | 文字列 | 短いテキスト | 最大255文字のテキスト |
@@ -57,4 +57,7 @@ ht-degree: 59%
 日付と日時の値は`1000-01-01` ～ `9999-12-31`の範囲内である必要があります。
 含まれるDateTimeの範囲は、アメリカ/シカゴに変換後の`1000-01-01T00:00:00` ～ `9999-12-31T23:59:59`です。 日付の値はタイムゾーンに変換されません。
 
-ダイレクトオブジェクトサービスの書き込みでは、この範囲外のISO字型の日付と日時の値はスキップされます。 更新は既存の値を保持し、通常のデフォルトを使用して作成されます。 その他の形式が正しくない値は、既存の処理を保持します。 明示的な`null`を送信すると、その属性のみがSQL `NULL`に設定され、レコードは削除されません。 MktSyncの書き込みでは、範囲外のDate値とDateTime値が明示的な`null`として送信されます。
+ダイレクトオブジェクトサービスの書き込みでは、この範囲外のISO字型の`Date`と`DateTime`値はスキップされます。
+更新は既存の値を保持し、デフォルトを使用して作成されます。
+その他の形式が正しくない値は、既存の処理を保持します。 明示的な`null`を送信すると、その属性のみがSQL `NULL`に設定され、レコードは削除されません。
+MktSyncの書き込みでは、範囲外の`Date`値と`DateTime`値が明示的な`null`として送信されます。
