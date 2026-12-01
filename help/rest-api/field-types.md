@@ -27,14 +27,14 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
 workflow-type: tm+mt
-source-wordcount: '371'
-ht-degree: 76%
+source-wordcount: '473'
+ht-degree: 59%
 ---
 # フィールドのタイプ
 
-次の表に、Marketoで使用可能なフィールドタイプを示します。 詳しくは、[&#x200B; カスタムフィールドタイプ用語集](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary)および[&#x200B; フィールドタイプ別のMarketo フィールドの制限](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613)を参照してください。
+次の表に、Marketoで使用可能なフィールドタイプを示します。 詳しくは、[ カスタムフィールドタイプ用語集](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary)および[ フィールドタイプ別のMarketo フィールドの制限](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613)を参照してください。
 
 | フィールドのタイプ | 説明 | 例 |
 | --- | --- | --- |
@@ -53,3 +53,8 @@ ht-degree: 76%
 | 通貨 | Marketo サブスクリプションで選択されたデフォルトの通貨タイプを表す浮動小数フィールド | 10.40 |
 | 日付 | 日付に使用されます。 W3C 形式に従います。 | 2010-05-07 |
 | 参照 | 別のレコードへのキー（外部キー）を含む文字列フィールド。 | 会社連絡先 |
+
+日付と日時の値は`1000-01-01` ～ `9999-12-31`の範囲内である必要があります。
+含まれるDateTimeの範囲は、アメリカ/シカゴに変換後の`1000-01-01T00:00:00` ～ `9999-12-31T23:59:59`です。 日付の値はタイムゾーンに変換されません。
+
+ダイレクトオブジェクトサービスの書き込みでは、この範囲外のISO字型の日付と日時の値はスキップされます。 更新は既存の値を保持し、通常のデフォルトを使用して作成されます。 その他の形式が正しくない値は、既存の処理を保持します。 明示的な`null`を送信すると、その属性のみがSQL `NULL`に設定され、レコードは削除されません。 MktSyncの書き込みでは、範囲外のDate値とDateTime値が明示的な`null`として送信されます。

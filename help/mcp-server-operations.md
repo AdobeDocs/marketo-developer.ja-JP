@@ -21,7 +21,7 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 3e6e6ecbd10bb38c347bae82bc5acba7cda40f79
+source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
 workflow-type: tm+mt
 source-wordcount: '257'
 ht-degree: 0%
@@ -30,8 +30,6 @@ ht-degree: 0%
 # [!DNL Marketo Engage]個のMCP操作
 
 [!DNL Marketo Engage] MCP サーバーは、アセット管理、リードデータ、およびキャンペーンの自動化全体で182の操作をサポートしています。
-
-
 
 ## サポートされる操作
 
@@ -58,4 +56,4 @@ ht-degree: 0%
 
 利用できる操作は、API ユーザーの権限、[!DNL Marketo] インスタンスで有効になっている機能、およびMCP クライアントの制限によって異なります。 データを変更または削除する操作の中には、確認と追加アクセスが必要なものもあります。 カテゴリのサポートは、すべてのREST エンドポイントへのアクセスを意味するものではありません。
 
-接続手順とプロンプトの例については、[MCP サーバー](mcp-server.md#available-operations) ページを参照してください。 [!DNL Marketo] AIおよび[!DNL Marketo Engage] MCP サーバーでのデータの処理方法について詳しくは、[&#x200B; データ情報](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/marketo-ai/data-information) ページを参照してください。
+接続手順とプロンプトの例については、[MCP サーバー](mcp-server.md#available-operations) ページを参照してください。 [!DNL Marketo] AIおよび[!DNL Marketo Engage] MCP サーバーでのデータの処理方法について詳しくは、[ データ情報](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information) ページを参照してください。
