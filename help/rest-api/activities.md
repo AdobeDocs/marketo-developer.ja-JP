@@ -21,10 +21,10 @@ role_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
 workflow-type: tm+mt
-source-wordcount: '1740'
-ht-degree: 6%
+source-wordcount: '1738'
+ht-degree: 5%
 ---
 # アクティビティ
 
@@ -373,7 +373,7 @@ GET /rest/v1/activities/external/type/{apiName}/describe.json
 
 - **フィルター名：** 「イベントに参加しました」など、人が判読できる一意の名前を、3人の過去の時系列で指定します。 LaunchPoint パートナーは、「Attended Webinar - Acme Company」などの会社名を含める必要があります。
 
-- **プライマリ属性：** アクティビティタイプの最も重要なフィールドを選択します。 「出席イベント」アクティビティの場合、このフィールドはイベント名です。 プライマリ属性は、デフォルトでは、アクティビティタイプの各トリガーまたはフィルターのパラメーターとして表示されます。 この値は、アクティビティをドリルダウンすることなく、ユーザーのアクティビティログにも表示されます。
+- **プライマリ属性：** Selectは、アクティビティタイプの最も重要なフィールドです。 「出席イベント」アクティビティの場合、このフィールドはイベント名です。 プライマリ属性は、デフォルトでは、アクティビティタイプの各トリガーまたはフィルターのパラメーターとして表示されます。 この値は、アクティビティをドリルダウンすることなく、ユーザーのアクティビティログにも表示されます。
 
 新しいカスタムアクティビティタイプがドラフトとして作成されます。 そのタイプのアクティビティレコードを追加する前に、タイプを承認します。 更新はドラフトバージョンに適用され、ライブバージョンに表示される前に承認する必要があります。 カスタムアクティビティタイプが承認され、使用中の場合、前のフィールドは変更できません。
 
@@ -668,7 +668,15 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/delete.json
 
 入力メンバーは、アクティビティオブジェクトの配列です。 一度に最大300件のアクティビティレコードを送信できます。
 
-`leadId`、`activityDate`、`activityTypeId`、`primaryAttributeValue`、attributes メンバーは必須です。 attributes 配列には、プライマリ以外の属性を含める必要があります。 名前（フィールド名）またはapiName （API名）で指定し、設定する値の値を指定します。
+各入力アクティビティには、次のフィールドが必要です。
+
+* `leadId`
+* `activityDate`
+* `activityTypeId`
+* `primaryAttributeValue`
+* `attributes`
+
+セカンダリ属性を設定するには、`apiName` （属性のAPI名）と`value`を含む`attributes`配列にセカンダリ属性を含めます。 表示名または`name` フィールドではなく、`apiName`を使用してください。
 
 ```http
 POST /rest/v1/activities/external.json
