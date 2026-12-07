@@ -21,10 +21,10 @@ role_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
 workflow-type: tm+mt
-source-wordcount: '1740'
-ht-degree: 6%
+source-wordcount: '1738'
+ht-degree: 5%
 ---
 # アクティビティ
 
@@ -40,7 +40,7 @@ Marketoは、リードレコードに関連する多くのアクティビティ�
 
 ## 説明
 
-「[&#x200B; アクティビティタイプを取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET)」エンドポイントを使用して、インスタンスで使用可能なアクティビティタイプとその定義を取得します。
+「[ アクティビティタイプを取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET)」エンドポイントを使用して、インスタンスで使用可能なアクティビティタイプとその定義を取得します。
 
 ```
 GET /rest/v1/activities/types.json
@@ -95,7 +95,7 @@ GET /rest/v1/activities/types.json
 
 ## クエリ
 
-アクティビティを取得するには、[&#x200B; リードアクティビティの取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) エンドポイントを使用します。 まず、アクティビティの取得を開始する日時のページングトークンを取得します。 このトークンを`nextPageToken` クエリパラメーターに渡します。
+アクティビティを取得するには、[ リードアクティビティの取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) エンドポイントを使用します。 まず、アクティビティの取得を開始する日時のページングトークンを取得します。 このトークンを`nextPageToken` クエリパラメーターに渡します。
 
 最大10個のアクティビティタイプ IDを、`activityTypeIds` クエリパラメーターのコンマ区切りリストとして渡します。
 
@@ -106,7 +106,7 @@ GET /rest/v1/activities/types.json
 
 >[!CAUTION]
 >
->2026-12-30以降、ターゲットリストに10,000人以上のリードが含まれる場合、`listId` パラメーターを含む`Get Lead Activities`および`Get Lead Changes` エンドポイントへの呼び出しは失敗します（エラーコード 1003）。 サービスの中断を回避するには、この制限を回避するために、呼び出しが適切にスコープ設定されていることを確認します。 [移行ガイド &#x200B;](migration.md)を参照してください。
+>2026-12-30以降、ターゲットリストに10,000人以上のリードが含まれる場合、`listId` パラメーターを含む`Get Lead Activities`および`Get Lead Changes` エンドポイントへの呼び出しは失敗します（エラーコード 1003）。 サービスの中断を回避するには、この制限を回避するために、呼び出しが適切にスコープ設定されていることを確認します。 [移行ガイド ](migration.md)を参照してください。
 
 ```
 GET /rest/v1/activities.json?activityTypeIds=1&nextPageToken=WQV2VQVPPCKHC6AQYVK7JDSA3I3LCWXH3Y6IIZ7YSGQLXHCPVE5Q====
@@ -164,14 +164,14 @@ GET /rest/v1/activities.json?activityTypeIds=1&nextPageToken=WQV2VQVPPCKHC6AQYVK
 
 ### データ値変更
 
-[&#x200B; リード変更の取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) エンドポイントを使用して、リードフィールドのデータ値変更レコードを取得します。 そのインターフェイスは、次の2つの方法でリード アクティビティを取得APIとは異なります。
+[ リード変更の取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) エンドポイントを使用して、リードフィールドのデータ値変更レコードを取得します。 そのインターフェイスは、次の2つの方法でリード アクティビティを取得APIとは異なります。
 
 - エンドポイントには`activityTypeIds` パラメーターがありません。これは、データ値の変更と新しいリードアクティビティのみを返すためです。
 - 必須の`fields` クエリパラメーターは、変更を取得するフィールドのコンマ区切りリストを受け入れます。
 
 >[!CAUTION]
 >
->2026-12-30以降、ターゲットリストに10,000人以上のリードが含まれる場合、`listId` パラメーターを含む`Get Lead Activities`および`Get Lead Changes` エンドポイントへの呼び出しは失敗します（エラーコード 1003）。 サービスの中断を回避するには、この制限を回避するために、呼び出しが適切にスコープ設定されていることを確認します。 [移行ガイド &#x200B;](migration.md)を参照してください。
+>2026-12-30以降、ターゲットリストに10,000人以上のリードが含まれる場合、`listId` パラメーターを含む`Get Lead Activities`および`Get Lead Changes` エンドポイントへの呼び出しは失敗します（エラーコード 1003）。 サービスの中断を回避するには、この制限を回避するために、呼び出しが適切にスコープ設定されていることを確認します。 [移行ガイド ](migration.md)を参照してください。
 
 ```http
 GET /rest/v1/activities/leadchanges.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQGA5DAMBOGAYDAKZQGAYDALBQ&fields=firstName,lastName,department
@@ -277,11 +277,11 @@ GET /rest/v1/activities/deletedleads.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQ
 - カスタムアクティビティの最大数：10
 - カスタムアクティビティあたりの最大属性：20
 
-[&#x200B; リードアクティビティを取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) APIを使用して、標準アクティビティを取得するのと同じ方法で、カスタムアクティビティデータを取得します。
+[ リードアクティビティを取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) APIを使用して、標準アクティビティを取得するのと同じ方法で、カスタムアクティビティデータを取得します。
 
 ## クエリタイプ
 
-[&#x200B; カスタムアクティビティタイプを取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getCustomActivityTypeUsingGET)を使用して、Marketo インスタンスでプロビジョニングされたタイプに関する詳細を取得します。 [&#x200B; カスタムアクティビティタイプの説明](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeCustomActivityTypeUsingGET)を使用して、特定のタイプの属性メタデータを取得します。
+[ カスタムアクティビティタイプを取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getCustomActivityTypeUsingGET)を使用して、Marketo インスタンスでプロビジョニングされたタイプに関する詳細を取得します。 [ カスタムアクティビティタイプの説明](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeCustomActivityTypeUsingGET)を使用して、特定のタイプの属性メタデータを取得します。
 
 標準の[Get Activity Types](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET) エンドポイントは、カスタムアクティビティのメタデータも返しますが、タイプがカスタムであるかどうかも識別しません。
 
@@ -373,7 +373,7 @@ GET /rest/v1/activities/external/type/{apiName}/describe.json
 
 - **フィルター名：** 「イベントに参加しました」など、人が判読できる一意の名前を、3人の過去の時系列で指定します。 LaunchPoint パートナーは、「Attended Webinar - Acme Company」などの会社名を含める必要があります。
 
-- **プライマリ属性：** アクティビティタイプの最も重要なフィールドを選択します。 「出席イベント」アクティビティの場合、このフィールドはイベント名です。 プライマリ属性は、デフォルトでは、アクティビティタイプの各トリガーまたはフィルターのパラメーターとして表示されます。 この値は、アクティビティをドリルダウンすることなく、ユーザーのアクティビティログにも表示されます。
+- **プライマリ属性：** Selectは、アクティビティタイプの最も重要なフィールドです。 「出席イベント」アクティビティの場合、このフィールドはイベント名です。 プライマリ属性は、デフォルトでは、アクティビティタイプの各トリガーまたはフィルターのパラメーターとして表示されます。 この値は、アクティビティをドリルダウンすることなく、ユーザーのアクティビティログにも表示されます。
 
 新しいカスタムアクティビティタイプがドラフトとして作成されます。 そのタイプのアクティビティレコードを追加する前に、タイプを承認します。 更新はドラフトバージョンに適用され、ライブバージョンに表示される前に承認する必要があります。 カスタムアクティビティタイプが承認され、使用中の場合、前のフィールドは変更できません。
 
@@ -660,7 +660,7 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/delete.json
 
 カスタムアクティビティとは、個人レコードの過去のアクティビティを一度だけ書き込むレコードです。 Marketoの管理者は、Marketoでスキーマを管理できます。また、API統合では、スキーマをリモートで管理できます。
 
-カスタムアクティビティをリードレコードに追加するには、[&#x200B; カスタムアクティビティを追加](https://developer.adobe.com/marketo-apis/api/mapi#operation/addCustomActivityUsingPOST) エンドポイントを使用します。 `leadId` フィールドは、各アクティビティをリードに関連付けます。 リードのアクティビティログでカスタムアクティビティを表示するか、カスタムアクティビティタイプ IDを指定してリードアクティビティを取得を通じて取得します。
+カスタムアクティビティをリードレコードに追加するには、[ カスタムアクティビティを追加](https://developer.adobe.com/marketo-apis/api/mapi#operation/addCustomActivityUsingPOST) エンドポイントを使用します。 `leadId` フィールドは、各アクティビティをリードに関連付けます。 リードのアクティビティログでカスタムアクティビティを表示するか、カスタムアクティビティタイプ IDを指定してリードアクティビティを取得を通じて取得します。
 
 更新または上書きされない1人のユーザーに関連するデータに対して、カスタムアクティビティを使用します。 例えば、イベントへの参加を「出席イベント」アクティビティとして記録します。
 
@@ -668,7 +668,15 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/delete.json
 
 入力メンバーは、アクティビティオブジェクトの配列です。 一度に最大300件のアクティビティレコードを送信できます。
 
-`leadId`、`activityDate`、`activityTypeId`、`primaryAttributeValue`、attributes メンバーは必須です。 attributes 配列には、プライマリ以外の属性を含める必要があります。 名前（フィールド名）またはapiName （API名）で指定し、設定する値の値を指定します。
+各入力アクティビティには、次のフィールドが必要です。
+
+* `leadId`
+* `activityDate`
+* `activityTypeId`
+* `primaryAttributeValue`
+* `attributes`
+
+セカンダリ属性を設定するには、`apiName` （属性のAPI名）と`value`を含む`attributes`配列にセカンダリ属性を含めます。 表示名または`name` フィールドではなく、`apiName`を使用してください。
 
 ```http
 POST /rest/v1/activities/external.json
