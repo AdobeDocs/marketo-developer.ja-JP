@@ -24,9 +24,9 @@ ht-degree: 8%
 
 フラグメントは、電子メールなどの他のアセットで参照できる、再利用可能なコンテンツアセットです。
 
-完全なAPI スキーマについては、[ フラグメントエンドポイントのリファレンス ](https://developer.adobe.com/marketo-apis/api/asset#tag/Fragments-(New))を参照してください。
+完全なAPI スキーマについては、[&#x200B; フラグメントエンドポイントのリファレンス &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#tag/Fragments-(New))を参照してください。
 
-新しい電子メールデザイナーで作成されたフラグメントは、[ スニペットを取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getSnippetUsingGET) （`GET /rest/asset/v1/snippets.json`）など、v1 スニペットエンドポイントの応答に表示される場合があります。 一部のフィールドはnullまたは不完全である可能性があります。 アセットの詳細については、この記事のエンドポイントを使用してください。 フラグメントを一覧表示するには、[ フィルターエンドポイント ](#filter) （`GET /rest/asset/v2/fragment/filter`）を使用します。
+新しい電子メールデザイナーで作成されたフラグメントは、[&#x200B; スニペットを取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getSnippetUsingGET) （`GET /rest/asset/v1/snippets.json`）など、v1 スニペットエンドポイントの応答に表示される場合があります。 一部のフィールドはnullまたは不完全である可能性があります。 アセットの詳細については、この記事のエンドポイントを使用してください。 フラグメントを一覧表示するには、[&#x200B; フィルターエンドポイント &#x200B;](#filter) （`GET /rest/asset/v2/fragment/filter`）を使用します。
 
 フラグメントは、アセット `id` （例：`699d6a06ee4ffd32f6a3604a`）によって識別されます。 パスと次のフィールドで、このIDを使用します。
 
@@ -52,14 +52,14 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 | エンドポイント | 必要な権限 |
 | --- | --- |
 | [IDでフラグメントを取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getContentUsingGET_fragment) | フラグメントのワークスペースでのAssetsの読み取り専用またはAssetsの読み取り/書き込み |
-| [一括取得フラグメント ](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkGetUsingPOST_fragment) | 各フラグメントのワークスペースでの読み取り専用Assetsまたは読み取り書き込みAssets |
-| [ リストフラグメント ](https://developer.adobe.com/marketo-apis/api/asset#operation/filterContentUsingGET_fragment) | 要求されたワークスペース （または`folderId`のワークスペース）の読み取り専用Assetsまたは読み取り書き込みAssets |
-| [ フラグメントを作成](https://developer.adobe.com/marketo-apis/api/asset#operation/createContentUsingPOST_fragment) | 宛先ワークスペースでのAssetsの読み書き |
-| [ フラグメントの更新](https://developer.adobe.com/marketo-apis/api/asset#operation/updateContentUsingPOST_fragment) | フラグメントのワークスペースでのAssetsの読み書き |
-| [ コピーフラグメント ](https://developer.adobe.com/marketo-apis/api/asset#operation/cloneContentUsingPOST_fragment) | ソースフラグメントのワークスペースと宛先ワークスペースの両方でのAssetsの読み取りと書き込み |
-| [ フラグメントステータスの更新](https://developer.adobe.com/marketo-apis/api/asset#operation/stateTransitionUsingPOST_fragment) | フラグメントのワークスペースでのAssetsの読み書き |
-| [ フラグメントを削除](https://developer.adobe.com/marketo-apis/api/asset#operation/deleteContentUsingPOST_fragment) | フラグメントのワークスペースでのAssetsの読み書き |
-| [ フラグメントの一括削除](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkDeleteUsingPOST_fragment) | 各フラグメントのワークスペースでのAssetsの読み書き |
+| [一括取得フラグメント &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkGetUsingPOST_fragment) | 各フラグメントのワークスペースでの読み取り専用Assetsまたは読み取り書き込みAssets |
+| [&#x200B; リストフラグメント &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#operation/filterContentUsingGET_fragment) | 要求されたワークスペース （または`folderId`のワークスペース）の読み取り専用Assetsまたは読み取り書き込みAssets |
+| [&#x200B; フラグメントを作成](https://developer.adobe.com/marketo-apis/api/asset#operation/createContentUsingPOST_fragment) | 宛先ワークスペースでのAssetsの読み書き |
+| [&#x200B; フラグメントの更新](https://developer.adobe.com/marketo-apis/api/asset#operation/updateContentUsingPOST_fragment) | フラグメントのワークスペースでのAssetsの読み書き |
+| [&#x200B; コピーフラグメント &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#operation/cloneContentUsingPOST_fragment) | ソースフラグメントのワークスペースと宛先ワークスペースの両方でのAssetsの読み取りと書き込み |
+| [&#x200B; フラグメントステータスの更新](https://developer.adobe.com/marketo-apis/api/asset#operation/stateTransitionUsingPOST_fragment) | フラグメントのワークスペースでのAssetsの読み書き |
+| [&#x200B; フラグメントを削除](https://developer.adobe.com/marketo-apis/api/asset#operation/deleteContentUsingPOST_fragment) | フラグメントのワークスペースでのAssetsの読み書き |
+| [&#x200B; フラグメントの一括削除](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkDeleteUsingPOST_fragment) | 各フラグメントのワークスペースでのAssetsの読み書き |
 | [によって使用されるGet フラグメント：](https://developer.adobe.com/marketo-apis/api/asset#operation/getContentUsedByUsingPOST_fragment) | 読み取り専用のAssetsまたは読み取り専用のAssets |
 | [一括取得フラグメントは](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkUsedByUsingPOST_fragment)様が使用しています | 読み取り専用のAssetsまたは読み取り専用のAssets |
 
@@ -67,7 +67,7 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 
 ## 応答
 
-正常な応答には、`success`、`requestId`、およびほとんどのエンドポイントに対して`result`が含まれます。 ほとんどのエンドポイントは、`result`を[ フラグメントオブジェクト ](#fragment-object)の配列として返します。 フィルターエンドポイントは[ ページオブジェクト ](#filter)を返し、削除エンドポイントは`result`を返しません。
+正常な応答には、`success`、`requestId`、およびほとんどのエンドポイントに対して`result`が含まれます。 ほとんどのエンドポイントは、`result`を[&#x200B; フラグメントオブジェクト &#x200B;](#fragment-object)の配列として返します。 フィルターエンドポイントは[&#x200B; ページオブジェクト &#x200B;](#filter)を返し、削除エンドポイントは`result`を返しません。
 
 ### フラグメントオブジェクト
 
@@ -79,7 +79,7 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 | `name` | string | フラグメント名： |
 | `description` | string | フラグメントの説明： |
 | `appType` | string | アセットのアプリケーションタイプ。 |
-| `metadata` | オブジェクト | アセットの監査情報。 [ メタデータ ](#metadata)を参照してください。 |
+| `metadata` | オブジェクト | アセットの監査情報。 [&#x200B; メタデータ &#x200B;](#metadata)を参照してください。 |
 | `settings` | オブジェクト | フラグメント設定： `fragmentType` （文字列）、`fragmentSubType` （文字列）および`supportedChannels` （文字列の配列）が含まれます。 |
 | `thumbnail` | オブジェクト | `url`が含まれます：サムネイル画像（通常はbase64でエンコードされたデータ URI）。 |
 | `status` | string | フラグメントのステータス。 |
@@ -219,7 +219,7 @@ x-app-type: marketo
 
 #### 応答
 
-応答の形式は[By ID](#by-id)と同じで、`result`のアセットごとに[ フラグメントオブジェクト ](#fragment-object)が1つあります。
+応答の形式は[By ID](#by-id)と同じで、`result`のアセットごとに[&#x200B; フラグメントオブジェクト &#x200B;](#fragment-object)が1つあります。
 
 ### フィルター
 
@@ -258,7 +258,7 @@ x-app-type: marketo
 
 #### 応答
 
-`result`は、`totalItems`、`pageSize`、`currentPage`および`items`配列[ フラグメントオブジェクト ](#fragment-object)を含むページオブジェクトです。 項目に`data`が含まれていません。
+`result`は、`totalItems`、`pageSize`、`currentPage`および`items`配列[&#x200B; フラグメントオブジェクト &#x200B;](#fragment-object)を含むページオブジェクトです。 項目に`data`が含まれていません。
 
 ```json
 {
@@ -361,7 +361,7 @@ x-app-type: marketo
 
 ### 応答
 
-作成したフラグメントを[ フラグメントオブジェクト ](#fragment-object)として、[ID](#by-id)と同じ形式で返します。
+作成したフラグメントを[&#x200B; フラグメントオブジェクト &#x200B;](#fragment-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 更新
 
@@ -395,7 +395,7 @@ x-app-type: marketo
 
 ### 応答
 
-更新されたフラグメントを[ フラグメントオブジェクト ](#fragment-object)として、[ID](#by-id)と同じ形式で返します。
+更新されたフラグメントを[&#x200B; フラグメントオブジェクト &#x200B;](#fragment-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 状態を管理
 
@@ -425,7 +425,7 @@ x-app-type: marketo
 
 ### 応答
 
-移行後のフラグメントを[ フラグメントオブジェクト ](#fragment-object)として、[ID](#by-id)と同じ形式で返します。
+移行後のフラグメントを[&#x200B; フラグメントオブジェクト &#x200B;](#fragment-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 複製
 
@@ -457,7 +457,7 @@ x-app-type: marketo
 
 ### 応答
 
-新しいフラグメントを[ フラグメントオブジェクト ](#fragment-object)として、[ID](#by-id)と同じ形式で返します。
+新しいフラグメントを[&#x200B; フラグメントオブジェクト &#x200B;](#fragment-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 削除
 
@@ -622,4 +622,4 @@ x-app-type: marketo
 
 * 一括取得と一括削除は、1回のリクエストにつき最大20個のアセットを受け付けます。 で使用される一括は、最大50を受け入れます。
 * フィルターエンドポイントの`pageSize`の最大値は50です。
-* 使用可能なフィールドの完全なスキーマには、[ エンドポイント参照](https://developer.adobe.com/marketo-apis/api/asset#tag/Fragments-(New))を使用します。
+* 使用可能なフィールドの完全なスキーマには、[&#x200B; エンドポイント参照](https://developer.adobe.com/marketo-apis/api/asset#tag/Fragments-(New))を使用します。

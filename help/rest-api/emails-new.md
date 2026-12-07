@@ -24,9 +24,9 @@ ht-degree: 11%
 
 メールは、メッセージのメタデータとコンテンツ設定を定義するアセットレコードです。 また、設定と承認状態を定義します。
 
-完全なAPI スキーマについては、[電子メールエンドポイントのリファレンス ](https://developer.adobe.com/marketo-apis/api/asset#tag/Emails-(New))を参照してください。
+完全なAPI スキーマについては、[電子メールエンドポイントのリファレンス &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#tag/Emails-(New))を参照してください。
 
-新しい電子メールデザイナーで作成された電子メールは、[電子メールの取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailUsingGET) （`GET /rest/asset/v1/emails.json`）など、v1 メールエンドポイントの応答に表示される場合があります。 一部のフィールドはnullまたは不完全である可能性があります。 アセットの詳細については、この記事のエンドポイントを使用してください。 メールを一覧表示するには、[ フィルターエンドポイント ](#filter) （`GET /rest/asset/v2/email/filter`）を使用します。
+新しい電子メールデザイナーで作成された電子メールは、[電子メールの取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailUsingGET) （`GET /rest/asset/v1/emails.json`）など、v1 メールエンドポイントの応答に表示される場合があります。 一部のフィールドはnullまたは不完全である可能性があります。 アセットの詳細については、この記事のエンドポイントを使用してください。 メールを一覧表示するには、[&#x200B; フィルターエンドポイント &#x200B;](#filter) （`GET /rest/asset/v2/email/filter`）を使用します。
 
 電子メールは、Marketoの電子メール ID （`146`など）で識別されます。 パスと次のフィールドで、このIDを使用します。
 
@@ -51,8 +51,8 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 | --- | --- |
 | [IDで電子メールを取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getContentUsingGET_email) | メールのワークスペースでの読み取り専用Assetsまたは読み取り/書き込みAssets |
 | [電子メールの一括取得](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkGetUsingPOST_email) | 各電子メールのワークスペースでの読み取り専用Assetsまたは読み取り/書き込みAssets |
-| [ メールを一覧表示](https://developer.adobe.com/marketo-apis/api/asset#operation/filterContentUsingGET_email) | 要求されたワークスペース （または`folderId`のワークスペース）の読み取り専用Assetsまたは読み取り書き込みAssets |
-| [ メールの作成](https://developer.adobe.com/marketo-apis/api/asset#operation/createContentUsingPOST_email) | 宛先ワークスペースでのAssetsの読み書き |
+| [&#x200B; メールを一覧表示](https://developer.adobe.com/marketo-apis/api/asset#operation/filterContentUsingGET_email) | 要求されたワークスペース （または`folderId`のワークスペース）の読み取り専用Assetsまたは読み取り書き込みAssets |
+| [&#x200B; メールの作成](https://developer.adobe.com/marketo-apis/api/asset#operation/createContentUsingPOST_email) | 宛先ワークスペースでのAssetsの読み書き |
 | [電子メールの更新](https://developer.adobe.com/marketo-apis/api/asset#operation/updateContentUsingPOST_email) | メールのワークスペースでのAssetsの読み書き |
 | [電子メールの複製](https://developer.adobe.com/marketo-apis/api/asset#operation/cloneContentUsingPOST_email) | ソースメールのワークスペースと宛先ワークスペースの両方でAssetsを読み取り/書き込み |
 | [電子メールステータスの更新](https://developer.adobe.com/marketo-apis/api/asset#operation/stateTransitionUsingPOST_email) | メールのワークスペースでのAssetsの読み書き |
@@ -65,7 +65,7 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 
 ## 応答
 
-正常な応答には、`success`、`requestId`、およびほとんどのエンドポイントに対して`result`が含まれます。 ほとんどのエンドポイントは、`result`を[ メールオブジェクト ](#email-object)の配列として返します。 フィルターエンドポイントは[ ページオブジェクト ](#filter)を返し、削除エンドポイントは`result`を返しません。
+正常な応答には、`success`、`requestId`、およびほとんどのエンドポイントに対して`result`が含まれます。 ほとんどのエンドポイントは、`result`を[&#x200B; メールオブジェクト &#x200B;](#email-object)の配列として返します。 フィルターエンドポイントは[&#x200B; ページオブジェクト &#x200B;](#filter)を返し、削除エンドポイントは`result`を返しません。
 
 ### メールオブジェクト
 
@@ -77,14 +77,14 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 | `name` | string | E メール名。 |
 | `description` | string | メールの説明： |
 | `appType` | string | アセットのアプリケーションタイプ。 |
-| `headers` | オブジェクト | メッセージヘッダー： [ ヘッダー](#headers)を参照してください。 |
-| `metadata` | オブジェクト | アセットの監査情報。 [ メタデータ ](#metadata)を参照してください。 |
+| `headers` | オブジェクト | メッセージヘッダー： [&#x200B; ヘッダー](#headers)を参照してください。 |
+| `metadata` | オブジェクト | アセットの監査情報。 [&#x200B; メタデータ &#x200B;](#metadata)を参照してください。 |
 | `settings` | オブジェクト | メール設定： [設定](#settings)を参照してください。 |
 | `status` | string | メールのステータス： |
 | `state` | string | このバージョンのメールの状態です。 |
 | `virtualId` | string | 電子メールのすべてのバージョンで共有される識別子。 |
 | `associatedStates` | 配列 | アセットのバージョン/ステート（ドラフトや承認など）。 各エントリには、`contentId`、`externalId`および`state`が含まれています。 |
-| `appData` | オブジェクト | メールの場所とプログラムコンテキスト。 [ アプリデータ ](#app-data)を参照してください。 |
+| `appData` | オブジェクト | メールの場所とプログラムコンテキスト。 [&#x200B; アプリデータ &#x200B;](#app-data)を参照してください。 |
 | `templateId` | string | メールの基になるメールテンプレートのID。 |
 | `externalId` | string | メールの外部識別子。 |
 | `editorContext` | オブジェクト | エディターのコンテキスト： `dynamicContent` （オブジェクト）が含まれています。 |
@@ -268,7 +268,7 @@ x-app-type: marketo
 
 #### 応答
 
-応答の形式は[By ID](#by-id)と同じで、`result`のアセットごとに[ メールオブジェクト ](#email-object)が1つあります。
+応答の形式は[By ID](#by-id)と同じで、`result`のアセットごとに[&#x200B; メールオブジェクト &#x200B;](#email-object)が1つあります。
 
 ### フィルター
 
@@ -307,7 +307,7 @@ x-app-type: marketo
 
 #### 応答
 
-`result`は、`totalItems`、`pageSize`、`currentPage`および`items`配列[電子メールオブジェクト ](#email-object)を含むページオブジェクトです。 項目に`data`が含まれていません。
+`result`は、`totalItems`、`pageSize`、`currentPage`および`items`配列[電子メールオブジェクト &#x200B;](#email-object)を含むページオブジェクトです。 項目に`data`が含まれていません。
 
 `totalItems` カウントには、A/B テストのバリエーションが含まれています。 ただし、A/B テストのバリアント メール自体は`items`には返されません。
 
@@ -386,8 +386,8 @@ x-app-type: marketo
 | --- | --- | --- |
 | `name` | string | 必須。 E メール名。 |
 | `description` | string | メールの説明： |
-| `appData` | オブジェクト | 必須。 メールの作成場所と編集方法。 リクエストフィールドについては、[ アプリデータ ](#app-data)を参照してください。 |
-| `headers` | オブジェクト | 必須。 メッセージヘッダー： `subject`が必要です。 フィールドについては、[ ヘッダー](#headers)を参照してください。 |
+| `appData` | オブジェクト | 必須。 メールの作成場所と編集方法。 リクエストフィールドについては、[&#x200B; アプリデータ &#x200B;](#app-data)を参照してください。 |
+| `headers` | オブジェクト | 必須。 メッセージヘッダー： `subject`が必要です。 フィールドについては、[&#x200B; ヘッダー](#headers)を参照してください。 |
 | `settings` | オブジェクト | メール設定： リクエストフィールドについては、[設定](#settings)を参照してください。 |
 | `data` | オブジェクト | 電子メールコンテンツ：`html.body`、`text.body`、`text.syncFromHtml`。 |
 | `editorContext` | オブジェクト | エディターコンテキスト：`dynamicContent`。 |
@@ -426,7 +426,7 @@ x-app-type: marketo
 
 ### 応答
 
-作成された電子メールを[電子メールオブジェクト ](#email-object)として返します。形式は[By ID](#by-id)と同じです。
+作成された電子メールを[電子メールオブジェクト &#x200B;](#email-object)として返します。形式は[By ID](#by-id)と同じです。
 
 ## 更新
 
@@ -465,7 +465,7 @@ x-app-type: marketo
 
 ### 応答
 
-更新された電子メールを[電子メールオブジェクト ](#email-object)として返します。形式は[ID](#by-id)と同じです。
+更新された電子メールを[電子メールオブジェクト &#x200B;](#email-object)として返します。形式は[ID](#by-id)と同じです。
 
 ## 状態を管理
 
@@ -495,7 +495,7 @@ x-app-type: marketo
 
 ### 応答
 
-移行後の電子メールを[電子メールオブジェクト ](#email-object)として、[ID](#by-id)と同じ形式で返します。
+移行後の電子メールを[電子メールオブジェクト &#x200B;](#email-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 複製
 
@@ -527,7 +527,7 @@ x-app-type: marketo
 
 ### 応答
 
-新しい電子メールを[電子メールオブジェクト ](#email-object)として、[ID](#by-id)と同じ形式で返します。
+新しい電子メールを[電子メールオブジェクト &#x200B;](#email-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 削除
 
@@ -682,4 +682,4 @@ x-app-type: marketo
 
 * 一括取得と一括削除は、1回のリクエストにつき最大20個のアセットを受け付けます。 で使用される一括は、最大50を受け入れます。
 * フィルターエンドポイントの`pageSize`の最大値は50です。
-* 使用可能なフィールドの完全なスキーマには、[ エンドポイント参照](https://developer.adobe.com/marketo-apis/api/asset#tag/Emails-(New))を使用します。
+* 使用可能なフィールドの完全なスキーマには、[&#x200B; エンドポイント参照](https://developer.adobe.com/marketo-apis/api/asset#tag/Emails-(New))を使用します。
