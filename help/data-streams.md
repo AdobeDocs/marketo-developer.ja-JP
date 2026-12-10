@@ -12,16 +12,16 @@ role_v2:
 topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 3e6d310c5aec1a3435424fb122b71d825db5af0e
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
-source-wordcount: '1347'
-ht-degree: 54%
+source-wordcount: '1506'
+ht-degree: 46%
 ---
 # データストリーム
 
 >[!NOTE]
 >
->データストリームに関する現在の情報は、[&#x200B; データストリームの使用](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams#)で見つかりました。
+>現在のAdobe I/O Eventsの設定手順については、[&#x200B; データストリームの使用](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams)を参照してください。 このページの後半のダイレクト配信の設定は、Adobe I/O Events登録とは別です。
 >
 
 データストリームは、大量のMarketo Engageデータを外部システムにほぼリアルタイムで配信します。 ストリーミングデータを使用して、タイムリーな意思決定、ターゲットを絞った施策、外部マーケティングプロセス、監査を実施できます。
@@ -32,7 +32,13 @@ ht-degree: 54%
 - API制限に関するアラートを低減。
 - 一括書き出しを実行せずにデータを配信します。
 
-データストリームは、[Marketo Engage パフォーマンス階層パッケージ](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835)を購入したユーザが使用できます。
+Adobe I/O Eventsの場合、[Marketo ストリームの前提条件](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams-setting-up-ga-stream)には、Performance パッケージまたはUltimate階層パッケージを使用したIMS対応のMarketo Engage サブスクリプションが必要です。 Adobe Experience Cloudの開発者またはシステム管理者アカウントも必要です。 利用条件を確認し、イネーブルメントをリクエストするには、Adobeの担当者にお問い合わせください。
+
+## Adobe I/O Eventsの導入方法
+
+Adobe Developer Consoleでリードアクティビティイベントに登録するには、[Marketo リードアクティビティデータストリームの設定](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-lead-activity-data-stream-setup)に従います。
+
+エンドポイントの要件については、[Adobe I/O Events webhook](https://developer.adobe.com/events/docs/guides/)を参照してください。 このページの後半にあるダイレクトデリバリー設定は、Adobe I/O Eventsの設定手順ではありません。
 
 ## リードアクティビティデータストリームの概要
 
@@ -42,10 +48,10 @@ ht-degree: 54%
 
 ストリームには、次の項目を含めることができます。
 
-1. すべてのリードフィールドと新しく作成されたリードへの変更。
-1. 文書化されたあらゆるリードアクティビティタイプ。
-1. 削除されたリード：
-1. すべてのリードカスタムオブジェクト（要求された場合）。 個々のカスタムオブジェクトを選択することはできません。
+- すべてのリードフィールドと新しく作成されたリードへの変更。
+- 文書化されたあらゆるリードアクティビティタイプ。
+- 削除されたリード：
+- すべてのリードカスタムオブジェクト（要求された場合）。 個々のカスタムオブジェクトを選択することはできません。
 
 一般的なユースケースは次のとおりです。
 
@@ -185,9 +191,11 @@ Marketo通知センターは、電子メールアドレスに通知を送信で�
 
 以下の節では、各ストリームからデータを受信するために必要な設定について説明します。 各ストリームには、エンドポイントの設定と統合のコードが必要です。
 
-### リードアクティビティデータストリーム
+### リードアクティビティデータストリームのダイレクト配信
 
-リードアクティビティストリームは、次のサービス特性を持つ購読済みリードアクティビティイベントを送信します。
+この節では、AdobeがREST エンドポイントへの配信を設定する従来のダイレクトデリバリー統合について説明します。 Adobe I/O Eventsの場合は、代わりに[Adobe I/O Eventsの基本を学ぶ](#get-started-with-adobe-io-events)を使用してください。 以下のサービス特性と認証オプションは、Adobe I/O Eventsではなくダイレクトデリバリーを表します。
+
+直接配信では、次のサービス特性を持つ購読済みリードアクティビティイベントを送信します。
 
 - デフォルトでは、データは2秒ごとにプッシュされます。
 - 各サブスクリプションでは、100～500 レコードのバッチを使用します。
@@ -196,7 +204,7 @@ Marketo通知センターは、電子メールアドレスに通知を送信で�
 
 リード・アクティビティ・データ・ストリームを実装する手順は、次のとおりです。
 
-1. パブリックインターネットから JSON 本文を含む POST リクエストを受信できる HTTP エンドポイントを公開します。 アクティビティプッシュデータストリームは、次の宛先にリクエストを送信します。
+1. パブリックインターネットから JSON 本文を含む POST リクエストを受信できる HTTP エンドポイントを公開します。
 1. アドビに次を提供します。
    1. サブスクリプションの Marketo Munchkin ID
    1. 手順 1 のエンドポイントの URL

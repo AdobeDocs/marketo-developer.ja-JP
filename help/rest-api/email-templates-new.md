@@ -15,9 +15,9 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
+source-git-commit: 741b289cb5f7ee7fb3d3fe73730b56b86cd0d955
 workflow-type: tm+mt
-source-wordcount: '1390'
+source-wordcount: '1435'
 ht-degree: 8%
 ---
 # メールテンプレート
@@ -26,7 +26,19 @@ ht-degree: 8%
 
 完全なAPI スキーマについては、[電子メールテンプレートエンドポイントのリファレンス &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New))を参照してください。
 
-新しい電子メールデザイナーで作成された電子メールテンプレートは、[電子メールテンプレートの取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) （`GET /rest/asset/v1/emailTemplates.json`）など、v1 メールテンプレートエンドポイントの応答に表示される場合があります。 一部のフィールドはnullまたは不完全である可能性があります。 アセットの詳細については、この記事のエンドポイントを使用してください。 メールテンプレートを一覧表示するには、[&#x200B; フィルターエンドポイント &#x200B;](#filter) （`GET /rest/asset/v2/emailtemplate/filter`）を使用します。
+新しい電子メールデザイナーで作成された電子メールテンプレートは、[電子メールテンプレートの取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) （`GET /rest/asset/v1/emailTemplates.json`）など、v1 メールテンプレートエンドポイントの応答に表示されます。 一部のフィールドがnullまたは不完全です。 アセットの詳細については、この記事のエンドポイントを使用してください。 メールテンプレートを一覧表示するには、[&#x200B; フィルターエンドポイント &#x200B;](#filter) （`GET /rest/asset/v2/emailtemplate/filter`）を使用します。
+
+アセット `id` （例：`699d693f27db741b95231274`）は、電子メールテンプレートを識別します。 パスと次のフィールドで、このIDを使用します。
+
+* `contentId`
+* `assetId`
+* `assetIds`
+
+テンプレートのMarketo IDが`externalId`で返されます。
+
+## リクエストヘッダー
+
+リクエストを認証するには、`Authorization` ヘッダーにアクセストークンを送信します。 詳しくは、[認証](authentication.md)を参照してください。 リクエストには`x-app-type` ヘッダーも必要です。`marketo`に設定します。
 
 電子メールテンプレートは、アセット `id` （例：`699d693f27db741b95231274`）によって識別されます。 パスと次のフィールドで、このIDを使用します。
 

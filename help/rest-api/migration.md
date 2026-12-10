@@ -14,16 +14,16 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
 source-wordcount: '311'
 ht-degree: 0%
 ---
 # リード APIの更新を取得
 
-2026年9月30日以降、ターゲットリストに10,000人以上のリードが含まれる場合、`listId` パラメーターを含む[&#x200B; リードアクティビティを取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET)または[&#x200B; リード変更を取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) エンドポイントへの呼び出しは失敗します。 エンドポイントは、ターゲットの静的リストにレコードが多すぎることを示す1003 エラーコードを返します。
+2027-03-15以降、ターゲットリストに10,000人以上のリードが含まれる場合、`listId` パラメーターを含む[&#x200B; リードアクティビティを取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET)または[&#x200B; リード変更を取得](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) エンドポイントへの呼び出しは失敗します。 エンドポイントは、ターゲットの静的リストにレコードが多すぎることを示す1003 エラーコードを返します。
 
-1つ以上の最近のAPI呼び出しは、この変更の影響を受けます。 サービスの中断を回避するには、2026年9月30日（PT）までにアプリケーションとMarketoの統合方法を更新する必要があります。
+1つ以上の最近のAPI呼び出しは、この変更の影響を受けます。 サービスの中断を回避するには、2027-03-15までに、アプリケーションとMarketoの統合方法を更新する必要がある場合があります。
 
 こうしたクエリでは、検索結果が表示されない場合や、検索結果が見つかる前にタイムアウトする場合がよくあります。 設定サイズを制限することで、クエリの応答性が向上し、タイムリーに検索を完了できるようになります。
 
