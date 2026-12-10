@@ -54,7 +54,7 @@ AI ツールがMCP サーバーを呼び出すと、サーバーはそのリク�
 
 ## ユースケース
 
-役割のプロンプトを見つけるには、[ ペルソナ別のプロンプト例](mcp-server-operations.md#prompt-examples)を参照してください。
+役割のプロンプトを見つけるには、[&#x200B; ペルソナ別のプロンプト例](mcp-server-operations.md#prompt-examples)を参照してください。
 
 サーバーは[!DNL Marketo]個のデータと操作へのアクセスを提供します。 AI アシスタントは、返されたデータを使用して結果を分析したり、ワークフローを調整したりします。 以下に例を示します。
 
@@ -152,7 +152,7 @@ Claudeは、ホストされているMCP サーバーに直接接続します。 
 
 グループ版およびエンタープライズ版のプランの場合、所有者または承認済みの管理者は、メンバーが接続する前に、**[!UICONTROL 組織設定]** > **[!UICONTROL コネクタ]**&#x200B;の下でコネクタを追加する必要があります。 Claudeがカスタムヘッダー名を承認しない場合は、Anthropic サポートに連絡して承認をリクエストしてください。
 
-コネクタを追加したら、それを使用する会話ごとにチャットコンポーザーからコネクタを有効にします。 [Claudeのリモート MCP コネクタのヘルプ ](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp){target="_blank"}を参照してください。
+コネクタを追加したら、それを使用する会話ごとにチャットコンポーザーからコネクタを有効にします。 [Claudeのリモート MCP コネクタのヘルプ &#x200B;](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp){target="_blank"}を参照してください。
 
 >[!TAB  カーソル ]
 
@@ -175,7 +175,7 @@ Claudeは、ホストされているMCP サーバーに直接接続します。 
 }
 ```
 
-クライアントのMCP設定でサーバーがオンになっていることを確認します。 [ カーソルのMCP ヘルプ ](https://docs.grok.com/build/agents-window/mcp){target="_blank"}を参照してください。
+クライアントのMCP設定でサーバーがオンになっていることを確認します。 [&#x200B; カーソルのMCP ヘルプ &#x200B;](https://docs.grok.com/build/agents-window/mcp){target="_blank"}を参照してください。
 
 >[!TAB Claude Code CLI]
 
@@ -191,7 +191,7 @@ claude mcp add --transport http marketo \
   --header "X-Marketo-Munchkin-Id: YOUR-MUNCHKIN-ID"
 ```
 
-このコマンドは、現在のプロジェクトのサーバーとユーザーアカウントを追加します。 プロジェクト全体で使用できるようにするには、`--scope user`を追加します。 Claude Codeで接続を確認するには、`/mcp`を実行します。 [Claude CodeのMCP ヘルプ ](https://code.claude.com/docs/en/mcp){target="_blank"}を参照してください。
+このコマンドは、現在のプロジェクトのサーバーとユーザーアカウントを追加します。 プロジェクト全体で使用できるようにするには、`--scope user`を追加します。 Claude Codeで接続を確認するには、`/mcp`を実行します。 [Claude CodeのMCP ヘルプ &#x200B;](https://code.claude.com/docs/en/mcp){target="_blank"}を参照してください。
 
 コマンドは、指定されたヘッダー値をクライアント設定に格納します。
 
@@ -213,7 +213,7 @@ X-Marketo-Munchkin-Id = "MARKETO_MUNCHKIN_ID"
 
 Codexを実行するプロセスの環境で`MARKETO_CLIENT_ID`、`MARKETO_CLIENT_SECRET`および`MARKETO_MUNCHKIN_ID`を設定します。 `env_http_headers`の値は環境変数名で、資格情報ではありません。
 
-新しいCodex セッションを開始し、`/mcp`を実行して接続を確認します。 [OpenAIのCodex MCP ヘルプ ](https://learn.chatgpt.com/docs/extend/mcp?surface=cli){target="_blank"}を参照してください。
+新しいCodex セッションを開始し、`/mcp`を実行して接続を確認します。 [OpenAIのCodex MCP ヘルプ &#x200B;](https://learn.chatgpt.com/docs/extend/mcp?surface=cli){target="_blank"}を参照してください。
 
 >[!TAB Gemini CLI]
 
@@ -232,7 +232,7 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
 
 代わりに1つのプロジェクトにサーバーを追加するには、`-s user`を省略して、プロジェクトディレクトリからコマンドを実行します。 サーバーを手動で設定するには、`.gemini/settings.json`または`~/.gemini/settings.json`の`mcpServers`の下に同じサーバーとヘッダーの値を追加します。
 
-セッションを再起動し、`/mcp`を実行して接続を確認します。 [Gemini CLIのMCP ヘルプ ](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}を参照してください。
+セッションを再起動し、`/mcp`を実行して接続を確認します。 [Gemini CLIのMCP ヘルプ &#x200B;](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}を参照してください。
 
 >[!TAB VS Code with GitHub Copilot]
 
@@ -276,7 +276,7 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
 }
 ```
 
-ネイティブ コパイロット設定では、`mcpServers`および`${MARKETO_CLIENT_ID}`参照が使用されます。 `.vscode/mcp.json`などのエディター管理ファイルでは、個別の`servers`形式と`${env:MARKETO_CLIENT_ID}`参照を使用します。 コパイロット設定では、これらのファイルは直接読み取られません。適格な定義のみを転送できます。 2つの形式を混在させないでください。 [VS CodeのMCP設定ヘルプ ](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}を参照してください。
+ネイティブ コパイロット設定では、`mcpServers`および`${MARKETO_CLIENT_ID}`参照が使用されます。 `.vscode/mcp.json`などのエディター管理ファイルでは、個別の`servers`形式と`${env:MARKETO_CLIENT_ID}`参照を使用します。 コパイロット設定では、これらのファイルは直接読み取られません。適格な定義のみを転送できます。 2つの形式を混在させないでください。 [VS CodeのMCP設定ヘルプ &#x200B;](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}を参照してください。
 
 >[!TAB  コパイロット スタジオ ]
 
@@ -340,7 +340,7 @@ security: []
 
 ### Glean {#glean}
 
-`https://marketo-mcp.adobe.io/mcp`を追加するには、[GleanのMCP サーバー設定ヘルプ ](https://docs.glean.com/administration/tools/connect-remote-mcp-servers-to-glean){target="_blank"}に従ってください。 最初に&#x200B;**[!UICONTROL コネクタ]** カタログを確認してください。 カスタムサーバーまたは非公開サーバーの場合は、**[!UICONTROL Admin Console]** > **[!UICONTROL Platform]** > **[!UICONTROL ツール]** > **[!UICONTROL MCP サーバーからツールを読み込む]**&#x200B;を使用します。
+`https://marketo-mcp.adobe.io/mcp`を追加するには、[GleanのMCP サーバー設定ヘルプ &#x200B;](https://docs.glean.com/administration/tools/connect-remote-mcp-servers-to-glean){target="_blank"}に従ってください。 最初に&#x200B;**[!UICONTROL コネクタ]** カタログを確認してください。 カスタムサーバーまたは非公開サーバーの場合は、**[!UICONTROL Admin Console]** > **[!UICONTROL Platform]** > **[!UICONTROL ツール]** > **[!UICONTROL MCP サーバーからツールを読み込む]**&#x200B;を使用します。
 
 [Glean サポートチームは、以下のカスタムヘッダー](https://docs.glean.com/administration/tools/mcp-custom-headers){target="_blank"}を設定する必要があります。 サポートリクエストにサーバー名、URL、必要なヘッダー名を含め、資格情報の値の安全な処理を調整します。 標準のAPI キー接続だけでは、3つのヘッダーすべてを提供することはできません。
 
@@ -376,7 +376,7 @@ Adobeは[!DNL Marketo] MCP サーバーをホストし、パブリック URLで�
 | `X-Marketo-Client-Secret` | クライアント秘密鍵 |
 | `X-Marketo-Munchkin-Id` | Munchkin アカウント ID |
 
-ツールがJSON設定を受け入れる場合は、[ カーソル ](#cursor)または[VS コード ](#vscode)の例から始め、ツールのスキーマに合わせてキーと環境変数の構文を調整します。
+ツールがJSON設定を受け入れる場合は、[&#x200B; カーソル &#x200B;](#cursor)または[VS コード &#x200B;](#vscode)の例から始め、ツールのスキーマに合わせてキーと環境変数の構文を調整します。
 
 >[!ENDTABS]
 
@@ -386,7 +386,7 @@ Adobeは[!DNL Marketo] MCP サーバーをホストし、パブリック URLで�
 
 固定のコマンドリストに頼るのではなく、接続されたアシスタントを使用して、現在のツールを検出します。 検出プロンプトとクライアント資格情報の制限については、[利用可能な操作を見つける](mcp-server-operations.md#supported-operations)を参照してください。
 
-プログラム、キャンペーン、オーディエンス、フォーム、レポートを対象とするタスク指向の例については、[ プロンプトの例](mcp-server-operations.md#prompt-examples)を参照してください。
+プログラム、キャンペーン、オーディエンス、フォーム、レポートを対象とするタスク指向の例については、[&#x200B; プロンプトの例](mcp-server-operations.md#prompt-examples)を参照してください。
 
 ## トラブルシューティング
 
