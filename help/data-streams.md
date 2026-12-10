@@ -21,7 +21,7 @@ ht-degree: 46%
 
 >[!NOTE]
 >
->現在のAdobe I/O Eventsの設定手順については、[ データストリームの使用](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams)を参照してください。 このページの後半のダイレクト配信の設定は、Adobe I/O Events登録とは別です。
+>現在のAdobe I/O Eventsの設定手順については、[&#x200B; データストリームの使用](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams)を参照してください。 このページの後半のダイレクト配信の設定は、Adobe I/O Events登録とは別です。
 >
 
 データストリームは、大量のMarketo Engageデータを外部システムにほぼリアルタイムで配信します。 ストリーミングデータを使用して、タイムリーな意思決定、ターゲットを絞った施策、外部マーケティングプロセス、監査を実施できます。
@@ -264,7 +264,7 @@ app.listen(port,()=>{
 })
 ```
 
-サンプルアプリケーションコードについては、[ リードアクティビティデータストリームコンシューマーの例](https://github.com/ihgrant/activity-stream-consumer-example)を参照してください。
+サンプルアプリケーションコードについては、[&#x200B; リードアクティビティデータストリームコンシューマーの例](https://github.com/ihgrant/activity-stream-consumer-example)を参照してください。
 
 ### ユーザー監査データストリームと通知データストリーム
 
