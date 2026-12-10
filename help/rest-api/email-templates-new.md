@@ -15,18 +15,30 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
+source-git-commit: 741b289cb5f7ee7fb3d3fe73730b56b86cd0d955
 workflow-type: tm+mt
-source-wordcount: '1390'
+source-wordcount: '1435'
 ht-degree: 8%
 ---
 # メールテンプレート
 
 メールテンプレートは、メール作成時に使用される構造と再利用可能なレイアウトを定義します。
 
-完全なAPI スキーマについては、[電子メールテンプレートエンドポイントのリファレンス &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New))を参照してください。
+完全なAPI スキーマについては、[電子メールテンプレートエンドポイントのリファレンス ](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New))を参照してください。
 
-新しい電子メールデザイナーで作成された電子メールテンプレートは、[電子メールテンプレートの取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) （`GET /rest/asset/v1/emailTemplates.json`）など、v1 メールテンプレートエンドポイントの応答に表示される場合があります。 一部のフィールドはnullまたは不完全である可能性があります。 アセットの詳細については、この記事のエンドポイントを使用してください。 メールテンプレートを一覧表示するには、[&#x200B; フィルターエンドポイント &#x200B;](#filter) （`GET /rest/asset/v2/emailtemplate/filter`）を使用します。
+新しい電子メールデザイナーで作成された電子メールテンプレートは、[電子メールテンプレートの取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) （`GET /rest/asset/v1/emailTemplates.json`）など、v1 メールテンプレートエンドポイントの応答に表示されます。 一部のフィールドがnullまたは不完全です。 アセットの詳細については、この記事のエンドポイントを使用してください。 メールテンプレートを一覧表示するには、[ フィルターエンドポイント ](#filter) （`GET /rest/asset/v2/emailtemplate/filter`）を使用します。
+
+アセット `id` （例：`699d693f27db741b95231274`）は、電子メールテンプレートを識別します。 パスと次のフィールドで、このIDを使用します。
+
+* `contentId`
+* `assetId`
+* `assetIds`
+
+テンプレートのMarketo IDが`externalId`で返されます。
+
+## リクエストヘッダー
+
+リクエストを認証するには、`Authorization` ヘッダーにアクセストークンを送信します。 詳しくは、[認証](authentication.md)を参照してください。 リクエストには`x-app-type` ヘッダーも必要です。`marketo`に設定します。
 
 電子メールテンプレートは、アセット `id` （例：`699d693f27db741b95231274`）によって識別されます。 パスと次のフィールドで、このIDを使用します。
 
@@ -53,7 +65,7 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 | --- | --- |
 | [IDで電子メールテンプレートを取得](https://developer.adobe.com/marketo-apis/api/asset#operation/getContentUsingGET_emailtemplate) | テンプレートのワークスペースでの読み取り専用Assetsまたは読み取り書き込みAssets |
 | [電子メールテンプレートの一括取得](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkGetUsingPOST_emailtemplate) | 各テンプレートのワークスペースでの読み取り専用Assetsまたは読み取り書き込みAssets |
-| [&#x200B; メールテンプレートのリスト &#x200B;](https://developer.adobe.com/marketo-apis/api/asset#operation/filterContentUsingGET_emailtemplate) | 要求されたワークスペース （または`folderId`のワークスペース）の読み取り専用Assetsまたは読み取り書き込みAssets |
+| [ メールテンプレートのリスト ](https://developer.adobe.com/marketo-apis/api/asset#operation/filterContentUsingGET_emailtemplate) | 要求されたワークスペース （または`folderId`のワークスペース）の読み取り専用Assetsまたは読み取り書き込みAssets |
 | [電子メールテンプレートの作成](https://developer.adobe.com/marketo-apis/api/asset#operation/createContentUsingPOST_emailtemplate) | 宛先ワークスペースでのAssetsの読み書き |
 | [電子メールテンプレートの更新](https://developer.adobe.com/marketo-apis/api/asset#operation/updateContentUsingPOST_emailtemplate) | テンプレートのワークスペースでのAssetsの読み書き |
 | [電子メールテンプレートの複製](https://developer.adobe.com/marketo-apis/api/asset#operation/cloneContentUsingPOST_emailtemplate) | ソーステンプレートのワークスペースと宛先ワークスペースの両方でのAssetsの読み取りと書き込み |
@@ -67,7 +79,7 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 
 ## 応答
 
-正常な応答には、`success`、`requestId`、およびほとんどのエンドポイントに対して`result`が含まれます。 ほとんどのエンドポイントは、`result`を[電子メールテンプレートオブジェクト &#x200B;](#email-template-object)の配列として返します。 フィルターエンドポイントは[&#x200B; ページオブジェクト &#x200B;](#filter)を返し、削除エンドポイントは`result`を返しません。
+正常な応答には、`success`、`requestId`、およびほとんどのエンドポイントに対して`result`が含まれます。 ほとんどのエンドポイントは、`result`を[電子メールテンプレートオブジェクト ](#email-template-object)の配列として返します。 フィルターエンドポイントは[ ページオブジェクト ](#filter)を返し、削除エンドポイントは`result`を返しません。
 
 ### メールテンプレートオブジェクト
 
@@ -79,7 +91,7 @@ APIのみのユーザーの場合、権限はワークスペースごとにチ�
 | `name` | string | メールテンプレート名。 |
 | `description` | string | メールテンプレートの説明： |
 | `appType` | string | アセットのアプリケーションタイプ。 |
-| `metadata` | オブジェクト | アセットの監査情報。 [&#x200B; メタデータ &#x200B;](#metadata)を参照してください。 |
+| `metadata` | オブジェクト | アセットの監査情報。 [ メタデータ ](#metadata)を参照してください。 |
 | `status` | string | メールテンプレートのステータス。 |
 | `state` | string | このバージョンのメールテンプレートの状態。 |
 | `virtualId` | string | メールテンプレートのすべてのバージョンで共有される識別子。 |
@@ -211,7 +223,7 @@ x-app-type: marketo
 
 #### 応答
 
-応答の形式は[By ID](#by-id)と同じで、`result`のアセットごとに[電子メールテンプレートオブジェクト &#x200B;](#email-template-object)が1つあります。
+応答の形式は[By ID](#by-id)と同じで、`result`のアセットごとに[電子メールテンプレートオブジェクト ](#email-template-object)が1つあります。
 
 ### フィルター
 
@@ -249,7 +261,7 @@ x-app-type: marketo
 
 #### 応答
 
-`result`は、`totalItems`、`pageSize`、`currentPage`および`items`配列[電子メールテンプレートオブジェクト &#x200B;](#email-template-object)を含むページオブジェクトです。 項目に`data`が含まれていません。
+`result`は、`totalItems`、`pageSize`、`currentPage`および`items`配列[電子メールテンプレートオブジェクト ](#email-template-object)を含むページオブジェクトです。 項目に`data`が含まれていません。
 
 ```json
 {
@@ -343,7 +355,7 @@ x-app-type: marketo
 
 ### 応答
 
-作成した電子メールテンプレートを[電子メールテンプレートオブジェクト &#x200B;](#email-template-object)として、[ID](#by-id)と同じ形式で返します。
+作成した電子メールテンプレートを[電子メールテンプレートオブジェクト ](#email-template-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 更新
 
@@ -371,7 +383,7 @@ x-app-type: marketo
 
 ### 応答
 
-更新された電子メールテンプレートを[電子メールテンプレートオブジェクト &#x200B;](#email-template-object)として、[ID](#by-id)と同じ形式で返します。
+更新された電子メールテンプレートを[電子メールテンプレートオブジェクト ](#email-template-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 状態を管理
 
@@ -401,7 +413,7 @@ x-app-type: marketo
 
 ### 応答
 
-移行後の電子メールテンプレートを[電子メールテンプレートオブジェクト &#x200B;](#email-template-object)として、[ID](#by-id)と同じ形式で返します。
+移行後の電子メールテンプレートを[電子メールテンプレートオブジェクト ](#email-template-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 複製
 
@@ -433,7 +445,7 @@ x-app-type: marketo
 
 ### 応答
 
-新しい電子メールテンプレートを[電子メールテンプレートオブジェクト &#x200B;](#email-template-object)として、[ID](#by-id)と同じ形式で返します。
+新しい電子メールテンプレートを[電子メールテンプレートオブジェクト ](#email-template-object)として、[ID](#by-id)と同じ形式で返します。
 
 ## 削除
 
@@ -598,4 +610,4 @@ x-app-type: marketo
 
 * 一括取得と一括削除は、1回のリクエストにつき最大20個のアセットを受け付けます。 で使用される一括は、最大50を受け入れます。
 * フィルターエンドポイントの`pageSize`の最大値は50です。
-* 使用可能なフィールドの完全なスキーマには、[&#x200B; エンドポイント参照](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New))を使用します。
+* 使用可能なフィールドの完全なスキーマには、[ エンドポイント参照](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New))を使用します。
