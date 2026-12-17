@@ -750,7 +750,7 @@ GET /rest/v1/customobjects/schema.json?names=purchaseHistory
 }
 ```
 
-### 作成および更新タイプ
+### 作成および更新タイプ&#x200B;
 
 #### タイプの作成
 
@@ -1010,7 +1010,7 @@ POST /rest/v1/customobjects/schema.json
 
 次に、Car カスタムオブジェクトタイプにフィールドを追加します。 リンクフィールドを使用して、接続するオブジェクトとフィールドの両方を指定します。 この例では、リンクオブジェクトはリードで、リンクフィールドはIDです。
 
-重複の除外（VIN）には文字列フィールドを使用します。 さらに3つのフィールドを追加して、Make、Model、Year属性を保存します。
+重複の除外（VIN）には文字列フィールドを使用します。&#x200B; さらに3つのフィールドを追加して、Make、Model、Year属性を保存します。
 
 ```http
 POST /rest/v1/customobjects/schema/car/addField.json

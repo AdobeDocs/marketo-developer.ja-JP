@@ -164,7 +164,7 @@ GET /bulk/v1/program/members/import/{batchId}/status.json
 }
 ```
 
-この応答は、完了した読み込みを示しています。 ステータスは`Complete`、`Queued`、`Importing`、または`Failed`です。
+この応答は、完了した読み込みを示しています。&#x200B; ステータスは`Complete`、`Queued`、`Importing`、または`Failed`です。
 
 ジョブが完了すると、応答には、処理された行、失敗した行、および警告を伴って処理された行の数が一覧表示されます。 `message` パラメーターは、ステータスが`Failed`の場合にエラーのメッセージを提供することもできます。
 

@@ -248,7 +248,7 @@ GET /bulk/v1/customobjects/{apiName}/import/{batchId}/status.json
 }
 ```
 
-この応答は、完了した読み込みを示しています。 `status`は、`Complete`、`Queued`、`Importing`または`Failed`にすることができます。
+この応答は、完了した読み込みを示しています。&#x200B; `status`は、`Complete`、`Queued`、`Importing`または`Failed`にすることができます。
 
 ジョブが完了すると、応答には、処理された行、失敗した行、および警告を伴って処理された行の数が一覧表示されます。 `message`属性は、追加のジョブ情報を提供できます。
 
