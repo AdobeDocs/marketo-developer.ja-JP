@@ -219,4 +219,4 @@ ht-degree: 0%
 
 現在のフィールドとスマートリストの数は、過去の状態を確立しません。 履歴に保持アクティビティを使用します。 静的リストのイベントは、スマートリストのメンバーシップ履歴を確立せず、欠落しているイベントは、インタラクションが発生したことがないことを証明しません。
 
-[!DNL Marketo] AIおよび[!DNL Marketo Engage] MCP サーバーでのデータの処理方法について詳しくは、[&#x200B; データ情報](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information)を参照してください。
+[!DNL Marketo] AIおよび[!DNL Marketo Engage] MCP サーバーでのデータの処理方法について詳しくは、[&#x200B; データ情報](https://experienceleague.adobe.com/ja/docs/marketo/using/product-docs/marketo-ai/data-information)を参照してください。
